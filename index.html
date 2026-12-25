@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhishGuard 8</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f2f5f9;color:#202938;margin:0;padding:18px}
+.container{max-width:650px;margin:20px auto;background:white;padding:26px;border-radius:18px;box-shadow:0 8px 28px #00000012;border:1px solid #e8edf3}
+
+
+h1{color:#174b82;margin:0;font-size:30px;letter-spacing:-.5px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:5px}
+.brand-icon{width:42px;height:42px;flex-shrink:0}
+
+.subtitle{text-align:center;color:#667085;font-size:14px;margin-bottom:22px}
+label{font-weight:bold;display:block;margin:15px 0 8px}
+select,textarea,button{width:100%;padding:13px;border-radius:8px;font-size:16px}
+select,textarea{border:1px solid #cbd5e1;background:white}
+
+textarea{min-height:170px;resize:vertical;line-height:1.5;font-family:Arial,sans-serif;letter-spacing:0.2px}
+
+
+button{display:block;width:100%;background:#1769aa !important;color:#ffffff !important;border:none !important;font-weight:bold;margin-top:14px;cursor:pointer;box-shadow:0 4px 10px #1769aa35}
+
+button:active{background:#104b7a}
+#result{display:none;margin-top:20px;padding:16px;border-radius:10px;background:#f8fafc;border:1px solid #d9e2ec}
+.level{font-size:19px;font-weight:bold;margin-bottom:10px}
+.high{color:#b42318}.medium{color:#a15c00}.low{color:#187044}
+ul{padding-left:22px;line-height:1.6}
+.note{font-size:13px;color:#667085;line-height:1.5;margin-top:18px}
+.footer{text-align:center;color:#98a2b3;font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="brand">
+  <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 3L42 10V22C42 34 34 42 24 46C14 42 6 34 6 22V10L24 3Z" fill="#174b82"/>
+    <path d="M16 24L21 29L32 17" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1>PhishGuard</h1>
+</div>
+<div class="subtitle">Multilingual message safety checker · Version 8</div>
+
+<label id="languageLabel" for="language">Choose language</label>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+<option value="ti">ትግርኛ</option>
+</select>
+
+<label id="messageLabel" for="message">Paste a suspicious message</label>
+<textarea id="message" placeholder="Paste an SMS, WhatsApp message, email or link here..."></textarea>
+
+<button id="checkButton" onclick="checkMessage()">Check message</button>
+<div id="result" aria-live="polite"></div>
+
+<div class="note" id="disclaimer">
+Important: This tool checks for selected warning signs. It does not verify the sender,
+website reputation or whether a message is genuine. A result showing 0 warning signs does not guarantee that a message is safe.
+</div>
+
+<div class="footer">PhishGuard · Version 8</div>
+</div>
+
+<script>
+const translations = {
+en:{
+language:"Choose language",
+message:"Paste a suspicious message",
+placeholder:"Paste an SMS, WhatsApp message, email or link here...",
+button:"Check message",
+empty:"Please paste a message first.",
+high:"HIGH WARNING LEVEL",
+medium:"MEDIUM WARNING LEVEL",
+low:"NO WARNING SIGNS DETECTED",
+reasons:"Warning signs found:",
+none:"No warning patterns were detected by this basic checker.",
+advice:"Safety advice:",
+adviceText:"Never share passwords, OTP codes or banking details. Avoid suspicious links. Contact organizations using their official contact details.",
+disclaimer:"Important: This tool checks for selected warning signs. It does not verify the sender, website reputation or whether a message is genuine. A result showing 0 warning signs does not guarantee that a message is safe.",
+credentials:"Requests passwords, PINs or OTP codes",
+bankNumber:"Requests a bank account number",
+bankVerify:"Requests bank account verification",
+money:"Requests money or payment",
+threat:"Threatens account closure or suspension",
+prize:"Promises a prize or reward",
+urgency:"Uses urgency or pressure",
+short:"Contains a shortened web link",
+ip:"Contains a numerical IP address link",
+http:"Uses an unencrypted HTTP link",
+explanations:{
+credentials:"Never share your password, PIN or OTP. Someone could use them to access your account.",
+bankNumber:"Your bank account number is sensitive information. Only share it when necessary with a trusted, verified organization.",
+bankVerify:"Check account verification requests directly with your bank using its official contact details.",
+money:"Be careful when someone asks you to send money. Verify the request before paying.",
+threat:"Scammers may threaten to close your account to frighten you into sharing information.",
+prize:"Unexpected prize claims may be fake. Never pay a fee just to receive a prize.",
+urgency:"Scammers often create pressure so you act without checking the facts.",
+short:"Shortened links hide their real destination. Check the destination before opening them.",
+ip:"A numerical IP address link can lead to an unfamiliar or suspicious website.",
+http:"HTTP does not encrypt the connection like HTTPS. Avoid entering sensitive information on untrusted HTTP websites."
+},
+explanationTitle:"Why this matters:"
+},
+
+am:{
+language:"ቋንቋ ይምረጡ",
+message:"አጠራጣሪ መልዕክት ያስገቡ",
+placeholder:"SMS፣ WhatsApp፣ ኢሜይል ወይም ሊንክ እዚህ ያስገቡ...",
+button:"መልዕክቱን ይመርምሩ",
+empty:"እባክዎ መጀመሪያ መልዕክት ያስገቡ።",
+high:"ከፍተኛ የማስጠንቀቂያ ደረጃ",
+medium:"መካከለኛ የማስጠንቀቂያ ደረጃ",
+low:"ምንም የማስጠንቀቂያ ምልክት አልተገኘም",
+reasons:"የተገኙ ምልክቶች:",
+none:"በዚህ መሠረታዊ መርማሪ ምንም የተመዘገበ ምልክት አልተገኘም።",
+advice:"የደህንነት ምክር:",
+adviceText:"የይለፍ ቃል፣ OTP ኮድ ወይም የባንክ መረጃ አያጋሩ። አጠራጣሪ ሊንኮችን ያስወግዱ። ድርጅቶችን በይፋዊ የመገኛ መንገዶቻቸው ያነጋግሩ።",
+disclaimer:"አስፈላጊ፦ ይህ መሣሪያ የተወሰኑ የማስጠንቀቂያ ምልክቶችን ይፈትሻል። ላኪውን ወይም የድረገፁን ደህንነት አያረጋግጥም። ምንም የማስጠንቀቂያ ምልክት አለመገኘቱ መልዕክቱ ደህና ነው ማለት አይደለም።",
+credentials:"የይለፍ ቃል፣ PIN ወይም OTP ኮድ ይጠይቃል",
+bankNumber:"የባንክ አካውንት ቁጥር ይጠይቃል",
+bankVerify:"የባንክ አካውንት ማረጋገጫ ይጠይቃል",
+money:"ገንዘብ ወይም ክፍያ ይጠይቃል",
+threat:"አካውንት እንደሚዘጋ ወይም እንደሚታገድ ያስፈራራል",
+prize:"ሽልማት ወይም ስጦታ እንዳሸነፉ ይናገራል",
+urgency:"አስቸኳይነት ወይም ጫና ይጠቀማል",
+short:"አጭር የድረገፅ ሊንክ ይዟል",
+ip:"በቁጥር የተገለጸ IP አድራሻ ሊንክ ይዟል",
+http:"ያልተመሰጠረ HTTP ሊንክ ይጠቀማል።",
+explanations:{
+credentials:"የይለፍ ቃልዎን፣ PIN ወይም OTP ኮድዎን ፈጽሞ አያጋሩ። ሌላ ሰው መለያዎን ለመጠቀም ይችላል።",
+bankNumber:"የባንክ ሂሳብ ቁጥርዎ ሚስጥራዊ መረጃ ነው። አስፈላጊ ሲሆን ብቻ ለታመነና ለተረጋገጠ ድርጅት ያጋሩ።",
+bankVerify:"የሂሳብ ማረጋገጫ ጥያቄዎችን በባንክዎ ኦፊሴላዊ የመገኛ መረጃ በመጠቀም በቀጥታ ያረጋግጡ።",
+money:"አንድ ሰው ገንዘብ እንዲልኩ ሲጠይቅዎ ይጠንቀቁ። ከመክፈልዎ በፊት ጥያቄውን ያረጋግጡ።",
+threat:"አጭበርባሪዎች መረጃዎን እንዲሰጡ ለማስፈራራት ሂሳብዎ እንደሚዘጋ ሊያስፈራሩዎት ይችላሉ።",
+prize:"ያልጠበቁት የሽልማት መልዕክት ሐሰተኛ ሊሆን ይችላል። ሽልማት ለመቀበል ብለው ክፍያ ፈጽሞ አይክፈሉ።",
+urgency:"አጭበርባሪዎች ሳያረጋግጡ እንዲወስኑ ጫና ሊፈጥሩብዎት ይችላሉ።",
+short:"አጭር ሊንኮች የሚያደርሱበትን እውነተኛ ድረ-ገጽ ይደብቃሉ። ከመክፈትዎ በፊት ያረጋግጡ።",
+ip:"በቁጥር የተጻፈ IP ሊንክ ወደማያውቁት ወይም አጠራጣሪ ድረ-ገጽ ሊወስድዎት ይችላል።",
+http:"HTTP እንደ HTTPS ግንኙነቱን አይመሰጥርም። በማያምኑት HTTP ድረ-ገጽ ላይ ሚስጥራዊ መረጃ አያስገቡ።"
+},
+explanationTitle:"ይህ ለምን አስፈላጊ ነው፦"
+},
+
+ti:{
+language:"ቋንቋ ምረፅ",
+message:"ኣጠራጣሪ መልእኽቲ ኣእቱ",
+placeholder:"SMS፣ WhatsApp፣ email ወይ ሊንክ ኣብዚ ኣእቱ...",
+button:"መልእኽቲ መርምር",
+empty:"በጃኻ መጀመርታ መልእኽቲ ኣእቱ።",
+high:"ልዑል ደረጃ መጠንቀቕታ",
+medium:"ማእኸላይ ደረጃ መጠንቀቕታ",
+low:"ምንም ምልክት መጠንቀቕታ ኣይተረኸበን",
+reasons:"ዝተረኸቡ ምልክታት:",
+none:"በዚ መሰረታዊ መርመራ ዝተመዝገበ ምልክት ኣይተረኸበን።",
+advice:"ምኽሪ ድሕነት:",
+adviceText:"ፓስዎርድ፣ OTP ኮድ ወይ ናይ ባንኪ ሓበሬታ ኣይትሃብ። ኣጠራጣሪ ሊንክታት ኣይትኽፈት። ትካላት ብወግዓዊ መንገዲ ርኸቦም።",
+disclaimer:"ኣገዳሲ፦ እዚ መሳርሒ ዝተወሰኑ ምልክታት መጠንቀቕታ ይምርምር። ላኣኺ ወይ ድሕነት ወብሳይት ኣየረጋግጽን። ምንም ምልክት መጠንቀቕታ ዘይምርካብ መልእኽቲ ውሑስ እዩ ማለት ኣይኮነን።",
+credentials:"ፓስዎርድ፣ PIN ወይ OTP ኮድ ይሓትት",
+bankNumber:"ቁፅሪ bank account ይሓትት",
+bankVerify:"bank account ከተረጋግፅ ይሓትት",
+money:"ገንዘብ ወይ ክፍሊት ይሓትት",
+threat:"ኣካውንት ክዕፆ ወይ ክእገድ እዩ ኢሉ የፈራርሕ",
+prize:"ሽልማት ወይ ህያብ ከምዝተዓወትካ ይገልፅ",
+urgency:"ህፁፅነት ወይ ጸቕጢ ይጥቀም",
+short:"ዝሓፀረ ዌብ ሊንክ ኣለዎ",
+ip:"ብቁፅሪ ዝተገልፀ IP ኣድራሻ ሊንክ ኣለዎ",
+http:"HTTP ዘይተመስጠረ ሊንክ ይጥቀም።",
+explanations:{
+credentials:"መሕለፊ ቃልካ፣ PIN ወይ OTP ኮድካ ፈጺምካ ኣይትካፈል። ካልእ ሰብ ኣካውንትካ ክጥቀመሉ ይኽእል።",
+bankNumber:"ቁጽሪ ኣካውንት ባንክካ ስሱዕ ሓበሬታ እዩ። ኣድላዪ እንተኾይኑ ጥራይ ንዝተኣማመንካሉን ዝተረጋገጸን ትካል ሃቦ።",
+bankVerify:"ሕቶ ምርግጋጽ ኣካውንት ብወግዓዊ ናይ ርክብ ሓበሬታ ባንክካ ተጠቒምካ ብቐጥታ ኣረጋግጽ።",
+money:"ሓደ ሰብ ገንዘብ ክትሰድድ እንተሓቲቱካ ተጠንቀቕ። ቅድሚ ምኽፋልካ እቲ ሕቶ ኣረጋግጽ።",
+threat:"ኣጭበርበርቲ ሓበሬታኻ ክትህብ ንምፍርራሕ ኣካውንትካ ክዕጾ እዩ ኢሎም ከፈራርሑኻ ይኽእሉ።",
+prize:"ዘይተጸበኻዮ ናይ ሽልማት መልእኽቲ ሓሶት ክኸውን ይኽእል። ሽልማት ንምቕባል ክፍሊት ፈጺምካ ኣይትኽፈል።",
+urgency:"ኣጭበርበርቲ ከይተረጋገጽካ ብቕልጡፍ ክትውስን ጸቕጢ ክፈጥሩልካ ይኽእሉ።",
+short:"ሓጸርቲ ሊንክታት ናብ ዘብጽሑሉ ትኽክለኛ ወብሳይት ይሓብኡ። ቅድሚ ምኽፋትካ ኣረጋግጽ።",
+ip:"ብቁጽሪ ዝተጻሕፈ IP ሊንክ ናብ ዘይትፈልጦ ወይ ኣጠራጣሪ ወብሳይት ከብጽሓካ ይኽእል።",
+http:"HTTP ከም HTTPS ነቲ ርክብ ኣይመስጥሮን። ኣብ ዘይትኣምነሉ HTTP ወብሳይት ስሱዕ ሓበሬታ ኣየእቱ።"
+},
+explanationTitle:"እዚ ስለምንታይ ኣገዳሲ እዩ፦"
+}
+};
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+document.getElementById("languageLabel").textContent=t.language;
+document.getElementById("messageLabel").textContent=t.message;
+document.getElementById("message").placeholder=t.placeholder;
+document.getElementById("checkButton").textContent=t.button;
+document.getElementById("disclaimer").textContent=t.disclaimer;
+document.getElementById("result").style.display="none";
+}
+
+function has(text,patterns){
+return patterns.some(pattern=>pattern.test(text));
+}
+
+function checkMessage(){
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+const original=document.getElementById("message").value.trim();
+const result=document.getElementById("result");
+
+if(!original){
+result.style.display="block";
+result.textContent=t.empty;
+return;
+}
+
+const text=original.toLowerCase();
+const findings=[];
+const explanationKeys=[];
+
+function add(key,condition){
+if(condition){
+findings.push(t[key]);
+explanationKeys.push(key);
+}
+}
+
+// Password, PIN and OTP requests
+add("credentials",has(text,[
+/(send|share|provide|reveal|tell|enter|submit|type|give).{0,45}(password|passcode|pass word|pin code|otp|one time password)/i,
+/(password|passcode|pass word|pin code|otp|one time password).{0,35}(send|share|provide|reveal|enter|submit|type|give)/i,
+/(enter|submit|type).{0,25}(your )?(password|pin|otp|code)/i,
+/(የይለፍ\s*ቃል).{0,30}(ያስገቡ|ይላኩ|ይስጡ)/,
+/ፓስ(ዋር|ወር|ዎር|ዋርድ|ዎርድ|ወርድ)(ዎን|ዶን).{0,20}(ይላኩ|ይስጡ)/,
+/(otp\s*ኮድ).{0,30}(ይላኩ|ይስጡ|ያስገቡ)/,
+/ኮድ.{0,15}(ይላኩ|ስደደለይ|ይልኣኩ)/,
+/otp.{0,20}(ይላኩ|ስደደለይ|ይልኣኩ)/,
+/(የይለፍ\s*ቃል|otp).{0,25}(ያስገቡ|ይላኩ|ስደደለይ)/,
+/otp\s*ኮድኩም.{0,15}ስደዱለይ/,
+/otp\s*ኮድኩም\s*ስደዱለይ/,
+/otp\s*ኮድኪ\s*ስደድለይ/,
+/ፓስዎርዶም.{0,20}(ይልኣኩ|ይስደዱለይ)/,
+/ፓስዋርድ.{0,20}(ይልኣኩ|ይስደዱለይ)/,
+/ፓስዎርድ.{0,20}(ይልኣኩ|ይስደዱለይ)/,
+/ፓስዋርዶም.{0,20}(ይልኣኩ|ይስደዱለይ)/,
+]));
+
+// Requests for bank account numbers
+add("bankNumber",has(text,[
+/(send|share|provide|give|submit|tell|text).{0,35}(your )?(bank details|account number|bank account number)/i,
+/(bank account|account) number.{0,35}(send|share|provide|give|submit|tell|text)/i,
+/(የ\s*bank\s*account).{0,25}ቁጥር.{0,25}(ይላኩ|ይስጡ)/,
+/የባንክ\s*አካውንት.{0,25}ቁጥር.{0,25}(ይላኩ|ይስጡ)/,
+/ቁፅሪ\s*bank\s*account.{0,35}(ስደደለይ|ይስደዱለይ|ይልኣኩ)/,
+/bank\s*account\s*ቁፅሮም.{0,35}(ይልኣኩ|ይስደዱለይ)/,
+/በይዝኦም.{0,20}bank\s*account\s*ቁፅሮም.{0,20}ይልኣኩ/,
+/በይዝኦም.{0,30}ናይ\s*ባንኪ\s*ኣካዉንቶም\s*ቁፅሪ.{0,20}ይልኣኩ/,
+/(ቁጥር|ቁፅሪ).{0,25}(ስደደለይ|ይልኣኩ|ይላኩ)/,
+/ቁፅሪ.{0,35}ይስደዱለይ/,
+]));
+
+// Bank account verification requests
+add("bankVerify",has(text,[
+/\b(verify|confirm|validate)\b.{0,25}\b(your )?bank\s+account\b/i,
+/\b(your )?bank\s+account\b.{0,25}\b(verify|confirm|validate)\b.{0,20}\b(now|immediately|please|send|submit|click)\b/i,
+/bank\s+account.{0,30}needs?\s+verification/i,
+/ናይ\s*bank\s*account.{0,50}verify.{0,20}(ግበሩ|ግበር|ኣረጋግጹ)/,
+/bank\s*account.{0,35}verify.{0,20}(send|share|provide|now)/i,
+/የ\s*bank\s*account.{0,35}verify/,
+/የባንክ\s*አካውንት.{0,30}(ያረጋግጡ|ያስረጋግጡ)/,
+/አካውንት.{0,25}(ያረጋግጡ|ያስረጋግጡ)/,
+/ናይ\s*ባንኪ\s*ኣካዉንቶም.{0,40}verify/,
+/የባንክ\s*ሂሳብ.{0,35}(ያረጋግጡ|ያስረጋግጡ)/,
+/ናይ\s*ባንኪ\s*ኣካዉንቶም.{0,40}(ኣረጋግጹ|የረጋግጹ|የረጋግጹልና|የረጋግፁ)/,
+/ናይ\s*ባንኪ\s*ኣካውንቶም.{0,40}ኣረጋግጹ/,
+/የባንክ\s*አካውንት.{0,40}ለማረጋገጥ/,
+/ኣካውንትኩም.{0,30}ንምርግጋፅ/,
+]));
+// Money requests and payment fees
+add("money",has(text,[
+/send.{0,20}(money|cash|payment|fee)\b/i,
+/pay.{0,20}(money|fee|now)/i,
+/transfer.{0,20}(money|cash).{0,15}(to me|to us|to this account)/i,
+/money.{0,20}(send|transfer)/i,
+/(send|pay|transfer).{0,25}(\$|usd)\s*\d+/i,
+/(send|pay)\b.{0,25}\d+(?:\.\d{1,2})?\s*birr\b|transfer.{0,25}\d+(?:\.\d{1,2})?\s*birr.{0,40}(to this account|to me|to us|immediately|now)/i,
+/(pay|send|submit).{0,35}(processing|registration|activation|delivery|release|customs|handling)\s+fee/i,
+/fee.{0,20}(payment|pay|send)/i,
+/(እባክዎ.{0,15})?(ብር|ገንዘብ).{0,20}(ይላኩ|ይስጡ|ይክፈሉ)/,
+/(ይላኩ|ይስጡ|ይክፈሉ).{0,20}(ብር|ገንዘብ)/,
+/ሽልማት.{0,60}(ብር|ገንዘብ).{0,15}ይላኩ/,
+/ገንዘብ\s*ስደደለይ/,
+/በይዝኦም.{0,35}(ገንዘብ|ብር).{0,15}ይልኣኩ/,
+/(ገንዘብ|ብር).{0,20}(ስደደለይ|ይልኣኩ)/,
+/ብር.{0,20}(ስደዱ|ይስደዱለይ|ይልኣኩ)/,
+/\d+\s*ብር.{0,20}ክፈሉ/,
+]));
+
+// Account closure, suspension and compromise threats
+add("threat",has(text,[
+/(account|bank account|profile).{0,70}(will be closed|will close|suspended|blocked|deactivated|disabled|compromised)/i,
+/(account|bank account|profile)\s+(is|has been)\s+locked/i,
+/avoid.{0,20}(suspension|closure|blocking)/i,
+/(account|bank account|profile).{0,70}(permanent closure|permanently closed)/i,
+/(your account|bank account).{0,50}(at risk|in danger)/i,
+/(verify|verification).{0,60}(closed|close|suspended|blocked)/i,
+/(compromised|permanent closure).{0,40}(account|bank account|profile)/i,
+/ክዕፆ\s*እዩ/,
+/ክዕፃ\s*እዩ/,
+/ኣካውንቶም.{0,30}ክዕጾ\s*እዩ/,
+/ክዕፆ/,
+/ይዘጋል/,
+/ይታገዳል/,
+/የባንክ\s*አካውንት.{0,60}ይዘጋል/,
+/የ\s*bank\s*account.{0,80}ይዘጋል/,
+/accountዎ.{0,60}ይዘጋል/,
+/bank\s*account.{0,80}(ክዕፆ|ክዕፃ)/,
+/አካውንት.{0,60}(እንዳይዘጋ|ይዘጋል|ይዘጋ)/,
+/የባንክ\s*አካውንት.{0,60}(እንዳይዘጋ|ይዘጋል)/,
+/አካውንትዎ.{0,60}(እንዳይዘጋ|ይዘጋል)/
+]));
+
+// Prize and reward claims
+add("prize",has(text,[
+/you (have )?won|winner|claim your gift|claim.{0,20}(prize|reward)|(prize|reward).{0,30}(claim|won|collect|receive)/i,
+/receive.{0,20}(your )?(prize|reward)/i,
+/release.{0,20}(your )?(prize|reward)/i,
+/(your )?(prize|reward).{0,30}(will be cancelled|will be canceled)/i,
+/ሽልማት.{0,60}(ኣሸንፈ|ኣሸንፍ|ኣሸኒፍ|ደረሰ|ንክበፅሖም)/,
+/ሽልማት.{0,60}(ይወስዱ|ይቀበሉ)/,
+/ሽልማት.{0,60}(እንዲደርስዎ|ንክበፅሖም)/,
+/ሽልማቶም.{0,60}ንክበፅሖም/,
+/ሽልማትዎን.{0,30}(ለማግኘት|ለመቀበል)/,
+/ሽልማት.{0,60}ኣሸንፈዋል/,
+/ሽልማትዎን.{0,40}ይሰረዛል/,
+/ሽልማትኩም.{0,40}ክስረዝ\s*እዩ/,
+]));
+
+// Urgency and pressure
+add("urgency",has(text,[
+/urgent|immediately|right now|today only|act now|last chance|expire|send now|respond now|do it now|act immediately|final notice|deadline/i,
+/አሁን|አሁኑኑ|በአስቸኳይ|ወዲያውኑ|ሕጂ/,
+/ብህፁፅ|ህፁፅ/,
+/ብቕልጡፍ/,
+/ተዘይ.{0,20}ክዕፆ/
+]));
+
+// Extract links for URL checks
+const urls=(original.match(/https?:\/\/[^\s]+/gi)||[]).map(url=>url.replace(/[.,!?;]+$/g,""));
+add("short",urls.some(url=>/(bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|is\.gd|cutt\.ly|rb\.gy)\//i.test(url)));
+
+add("ip",urls.some(url=>/^https?:\/\/\d{1,3}(\.\d{1,3}){3}(?::\d+)?(?:\/|$)/i.test(url)));
+
+add("http",urls.some(url=>/^http:\/\//i.test(url)));
+
+let level,levelClass;
+
+if(findings.length>=3){
+level=t.high;
+levelClass="high";
+}else if(findings.length>=1){
+level=t.medium;
+levelClass="medium";
+}else{
+level=t.low;
+levelClass="low";
+}
+
+result.style.display="block";
+result.replaceChildren();
+
+const heading=document.createElement("div");
+heading.className="level "+levelClass;
+heading.textContent=level;
+result.appendChild(heading);
+
+const count=document.createElement("p");
+count.textContent=t.reasons+" "+findings.length;
+result.appendChild(count);
+
+if(findings.length){
+const list=document.createElement("ul");
+
+findings.forEach(item=>{
+const li=document.createElement("li");
+li.textContent=item;
+list.appendChild(li);
+});
+
+result.appendChild(list);
+
+const explanationTitle=document.createElement("strong");
+explanationTitle.textContent=t.explanationTitle;
+result.appendChild(explanationTitle);
+
+const explanationList=document.createElement("ul");
+
+explanationKeys.forEach(key=>{
+const li=document.createElement("li");
+li.textContent=t.explanations[key];
+explanationList.appendChild(li);
+});
+
+result.appendChild(explanationList);
+
+}else{
+const p=document.createElement("p");
+p.textContent=t.none;
+result.appendChild(p);
+}
+
+const adviceTitle=document.createElement("strong");
+adviceTitle.textContent=t.advice;
+result.appendChild(adviceTitle);
+
+const advice=document.createElement("p");
+advice.textContent=t.adviceText;
+result.appendChild(advice);
+}
+document.getElementById("message").addEventListener("input",function(){
+document.getElementById("result").style.display="none";
+});
+
+changeLanguage();
+</script>
+</body>
+</html>

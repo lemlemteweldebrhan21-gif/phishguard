@@ -425,7 +425,11 @@ urgency:[
 ]
 };
 
-function has(text,patterns){
+// FIX: Supports both ordinary arrays and language-specific rules.
+function has(text,patterns,lang){
+  if(!Array.isArray(patterns)){
+    patterns=patterns[lang]||[];
+  }
   return patterns.some(pattern=>pattern.test(text));
 }
 
@@ -433,7 +437,8 @@ function getUrls(text){
   return text.match(/https?:\/\/[^\s<>"']+/gi)||[];
 }
 
-function detect(text){
+// FIX: Passes the selected language to the detection rules.
+function detect(text,lang){
   const findings=[];
   const keys=[
     "credentials","bankNumber","bankVerify","money",
@@ -441,7 +446,9 @@ function detect(text){
   ];
 
   keys.forEach(key=>{
-    if(has(text,rules[key])) findings.push(key);
+    if(has(text,rules[key],lang)){
+      findings.push(key);
+    }
   });
 
   const urls=getUrls(text);
@@ -503,7 +510,9 @@ function checkMessage(){
 
   try{
     const text=original.normalize("NFC").toLowerCase();
-    const findings=detect(text);
+
+    // FIX: The selected language is now passed into detect().
+    const findings=detect(text,lang);
 
     let level,levelClass;
 

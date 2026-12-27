@@ -328,21 +328,23 @@ credentials:[
 /(password|passcode|otp).{0,30}(send|share|provide|enter)/i
 ],
 
-
-},prize: {
-  en: [
-    /\b(you have won|you won|winner|congratulations|prize|reward|claim your prize)\b/i,
-    /\b(receive|claim|collect|get)\b.{0,35}\b(your|the)\s+(prize|reward)\b/i,
-    /\b(prize|reward)\b.{0,40}\b(won|winning|claim|receive|collect)\b/i
-  ],
-  am: [
-    /(አሸንፈዋል|አሸነፉ|ሽልማት|ዕጣ ደርሶዎታል|አሸናፊ)/,
-    /(ሽልማት|ዕጣ).{0,30}(አሸንፈዋል|አሸነፉ)/
-  ],
-  ti: [
-    /(ሽልማት|ስዒርኩም|ተዓዊትኩም|ተዓዊትካ)/,
-    /(ሽልማት|ዕጣ).{0,30}(ስዒርኩም|ተዓዊትኩም)/
-  ]
+bankNumber:{
+en:[
+/\b(?:bank\s+)?account\s+number\b/i,
+/\b(?:send|share|provide|enter|submit|give)\b.{0,70}\b(?:bank\s+)?account\b.{0,40}\bnumber\b/i,
+/\baccount\s+number\b.{0,50}\b\d{6,20}\b/i
+],
+am:[
+/(?:የ\s*ባንክ\s*)?(?:አካውንት|ሂሳብ)\s*ቁጥር/,
+/(?:አካውንት|ሂሳብ).{0,25}ቁጥር/,
+/(?:bank\s+)?account\s+number\b/i
+],
+ti:[
+/(?:ቁፅሪ|ቁጽሪ)\s*(?:ኣካዉንት|ኣካውንት)/,
+/(?:ኣካዉንት|ኣካውንት)\s*ቁፅሪ/,
+/(?:bank\s+)?account\s+number\b/i,
+/ቁፅሪ\s*bank\s+account/i
+]
 },
 
 bankVerify:[
@@ -406,18 +408,20 @@ threat:[
 /ኣካዉንትኩም.{0,50}(ክዕፀው|ክዕጾ)/
 ],
 
-prize: {
-  en: [
-    /\b(you have won|you won|winner|congratulations|prize|reward|claim your prize)\b/i
-  ],
-  am: [
-    /(አሸንፈዋል|አሸነፉ|ሽልማት|ዕጣ ደርሶዎታል|አሸናፊ)/,
-    /(ሽልማት|ዕጣ).{0,30}(አሸንፈዋል|አሸነፉ)/
-  ],
-  ti: [
-    /(ሽልማት|ስዒርኩም|ተዓዊትኩም|ተዓዊትካ)/,
-    /(ሽልማት|ዕጣ).{0,30}(ስዒርኩም|ተዓዊትኩም)/
-  ]
+prize:{
+en:[
+/\b(you have won|you won|winner|congratulations|prize|reward|claim your prize)\b/i,
+/\b(receive|claim|collect|get)\b.{0,35}\b(your|the)\s+(prize|reward)\b/i,
+/\b(prize|reward)\b.{0,40}\b(won|winning|claim|receive|collect)\b/i
+],
+am:[
+/(አሸንፈዋል|አሸነፉ|ሽልማት|ዕጣ ደርሶዎታል|አሸናፊ)/,
+/(ሽልማት|ዕጣ).{0,30}(አሸንፈዋል|አሸነፉ)/
+],
+ti:[
+/(ሽልማት|ስዒርኩም|ተዓዊትኩም|ተዓዊትካ)/,
+/(ሽልማት|ዕጣ).{0,30}(ስዒርኩም|ተዓዊትኩም)/
+]
 },
 
 urgency:[
@@ -429,7 +433,7 @@ urgency:[
 ]
 };
 
-// Supports both ordinary arrays and language-specific rules.
+// Supports ordinary arrays and language-specific rules.
 function has(text,patterns,lang){
   if(!Array.isArray(patterns)){
     patterns=patterns[lang]||[];
@@ -441,7 +445,6 @@ function getUrls(text){
   return text.match(/https?:\/\/[^\s<>"']+/gi)||[];
 }
 
-// Passes the selected language to the detection rules.
 function detect(text,lang){
   const findings=[];
   const keys=[

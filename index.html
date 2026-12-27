@@ -586,9 +586,9 @@ function checkMessage(){
 
   }catch(error){
     console.error("PhishGuard error:",error);
-    showMessage("An error occurred while checking this message. Please try again.");
-  }
+    showMessage("Technical error: "+error.name+" — "+error.message);
 }
+
 
 function getResultText(){
   const result=document.getElementById("result");

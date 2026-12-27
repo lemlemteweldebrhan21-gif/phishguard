@@ -328,18 +328,20 @@ credentials:[
 /(password|passcode|otp).{0,30}(send|share|provide|enter)/i
 ],
 
-bankNumber:[
-/\b(send|share|provide|give|submit|tell|text)\b.{0,35}(your )?(bank details|account number|bank account number)/i,
-/(bank account|account) number.{0,35}\b(send|share|provide|give|submit|tell|text)\b/i,
-/(የ\s*bank\s*account).{0,25}ቁጥር.{0,25}(ይላኩ|ይስጡ)/,
-/የባንክ\s*አካውንት.{0,25}ቁጥር.{0,25}(ይላኩ|ይስጡ)/,
-/ቁፅሪ\s*bank\s*account.{0,40}(ስደደለይ|ይስደዱለይ|ይልኣኩ|ስደዱ)/,
-/bank\s*account\s*ቁፅሮም.{0,35}(ይልኣኩ|ይስደዱለይ)/,
-/በይዝኦም.{0,30}ናይ\s*ባንኪ\s*ኣካዉንቶም\s*ቁፅሪ.{0,30}ይልኣኩ/,
-/(ቁጥር|ቁፅሪ).{0,35}(ስደደለይ|ይልኣኩ|ይላኩ|ስደዱ)/,
-/ቁፅሪ.{0,35}ኣካዉንት.{0,100}(ስደዱ|ይልኣኩ)/,
-/account number.{0,35}(send|give|share)/i
-],
+bankNumber: {
+  en: [
+    /\b(confirm|verify|enter|provide|submit|share|send)\b.{0,45}\b(account|bank account|account number)\b.{0,30}\b\d{6,20}\b/i,
+    /\b(account number|bank account number)\b.{0,30}\b\d{6,20}\b/i
+  ],
+  am: [
+    /የ\s*(?:ባንክ\s*)?አካውንት\s*ቁጥር.{0,40}(ይላኩ|ይስጡ|ያስገቡ)/,
+    /አካውንት\s*ቁጥር.{0,30}\d{6,20}/
+  ],
+  ti: [
+    /ቁፅሪ\s*ኣካዉንት.{0,40}(ኣእትዉ|ስደዱ|ሃቡ)/,
+    /ኣካዉንት\s*ቁፅሪ.{0,30}\d{6,20}/
+  ]
+},
 
 bankVerify:[
 /\b(verify|confirm|validate)\b.{0,25}\b(your )?bank\s+account\b/i,

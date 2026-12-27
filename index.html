@@ -338,8 +338,9 @@ bankNumber: {
     /አካውንት\s*ቁጥር.{0,30}\d{6,20}/
   ],
   ti: [
-    /ቁፅሪ\s*ኣካዉንት.{0,40}(ኣእትዉ|ስደዱ|ሃቡ)/,
-    /ኣካዉንት\s*ቁፅሪ.{0,30}\d{6,20}/
+    /(?:ቁፅሪ|ቁጽሪ)\s*(?:ኣካዉንት|ኣካውንት).{0,40}(ኣእትዉ|ስደዱ|ሃቡ)/,
+    /(?:ቁፅሪ|ቁጽሪ)\s*(?:ኣካዉንት|ኣካውንት).{0,30}\d{6,20}/,
+    /(?:ኣካዉንት|ኣካውንት)\s*ቁፅሪ.{0,30}\d{6,20}/
   ]
 },
 
@@ -354,6 +355,7 @@ bankVerify:[
 /አካውንት.{0,25}(ያረጋግጡ|ያስረጋግጡ)/,
 /ናይ\s*ባንኪ\s*ኣካዉንቶም.{0,40}verify/,
 /የባንክ\s*ሂሳብ.{0,35}(ያረጋግጡ|ያስረጋግጡ)/,
+/ናይ\s*ባንኪ\s*(?:ኣካዉንት|ኣካውንት)(?:ኩም|ኦም)?.{0,50}(?:ኣረጋግጹ|ኣረጋግፁ|ኣረጋግጽ)/,
 /ናይ\s*ባንኪ\s*ኣካዉንት(?:ኩም|ኦም)?.{0,40}(ኣረጋግጹ|ኣረጋግፁ)/,
 /የባንክ\s*አካውንት.{0,40}ለማረጋገጥ/,
 /ኣካውንትኩም.{0,30}ንምርግጋፅ/
@@ -397,6 +399,7 @@ threat:[
 /አካውንት.{0,60}(እንዳይዘጋ|ይዘጋል|ይዘጋ)/,
 /የባንክ\s*አካውንት.{0,60}(እንዳይዘጋ|ይዘጋል)/,
 /አካውንትዎ.{0,60}(እንዳይዘጋ|ይዘጋል)/,
+/ናይ\s*ባንኪ\s*(?:ኣካዉንት|ኣካውንት)(?:ኩም|ኦም)?.{0,60}(?:ክዕፀው|ክዕፆ|ክዕጾ|ክእገድ)/,
 /ኣካዉንት.{0,40}ክዕፀው/,
 /ኣካዉንት.{0,60}(ክዕፀው|ክዕፆ|ክእገድ)/,
 /ኣካዉንትኩም.{0,50}(ክዕፀው|ክዕጾ)/
@@ -425,7 +428,7 @@ urgency:[
 ]
 };
 
-// FIX: Supports both ordinary arrays and language-specific rules.
+// Supports both ordinary arrays and language-specific rules.
 function has(text,patterns,lang){
   if(!Array.isArray(patterns)){
     patterns=patterns[lang]||[];
@@ -437,7 +440,7 @@ function getUrls(text){
   return text.match(/https?:\/\/[^\s<>"']+/gi)||[];
 }
 
-// FIX: Passes the selected language to the detection rules.
+// Passes the selected language to the detection rules.
 function detect(text,lang){
   const findings=[];
   const keys=[
@@ -510,8 +513,6 @@ function checkMessage(){
 
   try{
     const text=original.normalize("NFC").toLowerCase();
-
-    // FIX: The selected language is now passed into detect().
     const findings=detect(text,lang);
 
     let level,levelClass;
@@ -587,9 +588,9 @@ function checkMessage(){
   }catch(error){
     console.error("PhishGuard error:",error);
     showMessage("Technical error: "+error.name+" — "+error.message);
+  }
 }
 
-}
 function getResultText(){
   const result=document.getElementById("result");
   return result.innerText||result.textContent||"";

@@ -402,21 +402,19 @@ threat:[
 /ኣካዉንትኩም.{0,50}(ክዕፀው|ክዕጾ)/
 ],
 
-prize:[
-/you (have )?won|winner|claim your gift|claim.{0,20}(prize|reward)|(prize|reward).{0,30}(claim|won|collect|receive)/i,
-/receive.{0,20}(your )?(prize|reward)/i,
-/release.{0,20}(your )?(prize|reward)/i,
-/(your )?(prize|reward).{0,30}(will be cancelled|will be canceled)/i,
-/ሽልማት.{0,60}(ኣሸንፈ|ኣሸንፍ|ኣሸኒፍ|ደረሰ|ንክበፅሖም)/,
-/ሽልማት.{0,60}(ይወስዱ|ይቀበሉ)/,
-/ሽልማት.{0,60}(እንዲደርስዎ|ንክበፅሖም)/,
-/ሽልማቶም.{0,60}ንክበፅሖም/,
-/ሽልማትዎን.{0,40}(ለማግኘት|ለመቀበል)/,
-/ሽልማት.{0,60}ኣሸንፈዋል/,
-/ሽልማትዎን.{0,40}ይሰረዛል/,
-/ሽልማትኩም.{0,40}ክስረዝ\s*እዩ/,
-/ሽልማት.{0,60}(ስዒር|ሸነፍ)/
-],
+prize: {
+  en: [
+    /\b(you have won|you won|winner|congratulations|prize|reward|claim your prize)\b/i
+  ],
+  am: [
+    /(አሸንፈዋል|አሸነፉ|ሽልማት|ዕጣ ደርሶዎታል|አሸናፊ)/,
+    /(ሽልማት|ዕጣ).{0,30}(አሸንፈዋል|አሸነፉ)/
+  ],
+  ti: [
+    /(ሽልማት|ስዒርኩም|ተዓዊትኩም|ተዓዊትካ)/,
+    /(ሽልማት|ዕጣ).{0,30}(ስዒርኩም|ተዓዊትኩም)/
+  ]
+},
 
 urgency:[
 /urgent|immediately|right now|today only|act now|last chance|expire|send now|respond now|do it now|act immediately|final notice|deadline/i,

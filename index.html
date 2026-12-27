@@ -330,17 +330,19 @@ credentials:[
 
 bankNumber: {
   en: [
-    /\b(confirm|verify|enter|provide|submit|share|send)\b.{0,45}\b(account|bank account|account number)\b.{0,30}\b\d{6,20}\b/i,
-    /\b(account number|bank account number)\b.{0,30}\b\d{6,20}\b/i
+    /\b(?:bank\s+)?account\s+number\b.{0,50}\b\d{6,20}\b/i,
+    /\b(?:provide|enter|submit|share|send|give)\b.{0,70}\b(?:bank\s+)?account\b.{0,40}\d{6,20}\b/i,
+    /\baccount\b.{0,20}\bnumber\b.{0,30}\d{6,20}\b/i
   ],
   am: [
-    /የ\s*(?:ባንክ\s*)?አካውንት\s*ቁጥር.{0,40}(ይላኩ|ይስጡ|ያስገቡ)/,
-    /አካውንት\s*ቁጥር.{0,30}\d{6,20}/
+    /(?:የ\s*ባንክ\s*)?(?:አካውንት|ሂሳብ)\s*ቁጥር.{0,50}\d{6,20}/,
+    /(?:አካውንት|ሂሳብ).{0,25}ቁጥር.{0,40}\d{6,20}/,
+    /(?:bank\s+)?account\s+number\b.{0,50}\d{6,20}/i
   ],
   ti: [
-    /(?:ቁፅሪ|ቁጽሪ)\s*(?:ኣካዉንት|ኣካውንት).{0,40}(ኣእትዉ|ስደዱ|ሃቡ)/,
-    /(?:ቁፅሪ|ቁጽሪ)\s*(?:ኣካዉንት|ኣካውንት).{0,30}\d{6,20}/,
-    /(?:ኣካዉንት|ኣካውንት)\s*ቁፅሪ.{0,30}\d{6,20}/
+    /(?:ቁፅሪ|ቁጽሪ)\s*(?:ኣካዉንት|ኣካውንት).{0,50}\d{6,20}/,
+    /(?:ኣካዉንት|ኣካውንት)\s*ቁፅሪ.{0,50}\d{6,20}/,
+    /(?:bank\s+)?account\s+number\b.{0,50}\d{6,20}/i
   ]
 },
 

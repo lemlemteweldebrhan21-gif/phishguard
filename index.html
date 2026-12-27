@@ -328,21 +328,20 @@ credentials:[
 /(password|passcode|otp).{0,30}(send|share|provide|enter)/i
 ],
 
-bankNumber: {
+
+},prize: {
   en: [
-    /\b(?:bank\s+)?account\s+number\b.{0,50}\b\d{6,20}\b/i,
-    /\b(?:provide|enter|submit|share|send|give)\b.{0,70}\b(?:bank\s+)?account\b.{0,40}\d{6,20}\b/i,
-    /\baccount\b.{0,20}\bnumber\b.{0,30}\d{6,20}\b/i
+    /\b(you have won|you won|winner|congratulations|prize|reward|claim your prize)\b/i,
+    /\b(receive|claim|collect|get)\b.{0,35}\b(your|the)\s+(prize|reward)\b/i,
+    /\b(prize|reward)\b.{0,40}\b(won|winning|claim|receive|collect)\b/i
   ],
   am: [
-    /(?:የ\s*ባንክ\s*)?(?:አካውንት|ሂሳብ)\s*ቁጥር.{0,50}\d{6,20}/,
-    /(?:አካውንት|ሂሳብ).{0,25}ቁጥር.{0,40}\d{6,20}/,
-    /(?:bank\s+)?account\s+number\b.{0,50}\d{6,20}/i
+    /(አሸንፈዋል|አሸነፉ|ሽልማት|ዕጣ ደርሶዎታል|አሸናፊ)/,
+    /(ሽልማት|ዕጣ).{0,30}(አሸንፈዋል|አሸነፉ)/
   ],
   ti: [
-    /(?:ቁፅሪ|ቁጽሪ)\s*(?:ኣካዉንት|ኣካውንት).{0,50}\d{6,20}/,
-    /(?:ኣካዉንት|ኣካውንት)\s*ቁፅሪ.{0,50}\d{6,20}/,
-    /(?:bank\s+)?account\s+number\b.{0,50}\d{6,20}/i
+    /(ሽልማት|ስዒርኩም|ተዓዊትኩም|ተዓዊትካ)/,
+    /(ሽልማት|ዕጣ).{0,30}(ስዒርኩም|ተዓዊትኩም)/
   ]
 },
 

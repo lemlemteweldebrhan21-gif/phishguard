@@ -1,10 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#174b82">
+<link rel="manifest" href="/phishguard/manifest.json">
+<link rel="icon" href="/phishguard/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PhishGuard">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>PhishGuard 9</title>
 
 <style>
@@ -787,5 +791,22 @@ document.getElementById("message").addEventListener("input",function(){
 changeLanguage();
 
 </script>
+
+<!-- PhishGuard Progressive Web App registration -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/phishguard/service-worker.js"
+    ).catch(error => {
+      console.error(
+        "PhishGuard service worker registration failed:",
+        error
+      );
+    });
+  });
+}
+</script>
+
 </body>
 </html>

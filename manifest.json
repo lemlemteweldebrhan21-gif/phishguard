@@ -1,0 +1,22 @@
+
+{
+  "id": "/phishguard/",
+  "name": "PhishGuard - Message Safety Checker",
+  "short_name": "PhishGuard",
+  "description": "Multilingual phishing and suspicious message checker in English, Amharic and Tigrinya.",
+  "lang": "en",
+  "start_url": "/phishguard/",
+  "scope": "/phishguard/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5f9",
+  "theme_color": "#174b82",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

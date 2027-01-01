@@ -110,6 +110,12 @@ ul{padding-left:22px;line-height:1.6}
   color:#667085;
   margin-top:7px;
 }
+.footer-link{
+  display:block;
+  text-align:center;
+  font-size:12px;
+  margin-top:12px;
+}
 @media(max-width:420px){
   .container{padding:17px}
   h1{font-size:26px}
@@ -158,10 +164,18 @@ does not guarantee that a message is safe.
 </div>
 
 <div class="footer">PhishGuard · Version 9</div>
+<a class="footer-link" href="https://sellmicrosaas.com/listing/phishguard-web-app/">
+PhishGuard on Sell Micro SaaS
+</a>
+
 </div>
 
 <script>
 "use strict";
+
+/* =========================
+   LANGUAGE TRANSLATIONS
+========================= */
 
 const translations = {
 en:{
@@ -214,7 +228,7 @@ samples:[
 
 am:{
 language:"ቋንቋ ይምረጡ",
-message:"አጠራጣሪ መልዕክት ያስገቡ",
+message:"አጠራጣሪ መልዕክት እዚህ ያስገቡ",
 placeholder:"SMS፣ WhatsApp፣ ኢሜይል ወይም ሊንክ እዚህ ያስገቡ...",
 button:"መልዕክቱን ይመርምሩ",
 clear:"አጽዳ",
@@ -225,45 +239,45 @@ empty:"እባክዎ መጀመሪያ መልዕክት ያስገቡ።",
 high:"ከፍተኛ የማስጠንቀቂያ ደረጃ",
 medium:"መካከለኛ የማስጠንቀቂያ ደረጃ",
 low:"ምንም የማስጠንቀቂያ ምልክት አልተገኘም",
-reasons:"የተገኙ ምልክቶች:",
+reasons:"የተገኙ የማስጠንቀቂያ ምልክቶች:",
 none:"በዚህ መሠረታዊ መርማሪ ምንም የተመዘገበ ምልክት አልተገኘም።",
 advice:"የደህንነት ምክር:",
-adviceText:"የይለፍ ቃል፣ OTP ኮድ ወይም የባንክ መረጃ አያጋሩ። አጠራጣሪ ሊንኮችን ያስወግዱ። ድርጅቶችን በይፋዊ የመገኛ መንገዶቻቸው ያነጋግሩ።",
-disclaimer:"አስፈላጊ፦ ይህ መሣሪያ የተወሰኑ የማስጠንቀቂያ ምልክቶችን ይፈትሻል። ላኪውን ወይም የድረገፁን ደህንነት አያረጋግጥም። ምንም የማስጠንቀቂያ ምልክት አለመገኘቱ መልዕክቱ ደህና ነው ማለት አይደለም።",
+adviceText:"የይለፍ ቃል፣ OTP ኮድ ወይም የባንክ መረጃ አያጋሩ። አጠራጣሪ ሊንኮችን አይክፈቱ። ድርጅቶችን በይፋዊ የመገኛ መንገዶቻቸው ያነጋግሩ።",
+disclaimer:"አስፈላጊ፦ ይህ መሣሪያ የተወሰኑ የማስጠንቀቂያ ምልክቶችን ይፈትሻል። ላኪውን ወይም የድረ-ገጹን ደህንነት አያረጋግጥም። ምንም የማስጠንቀቂያ ምልክት አለመገኘቱ መልዕክቱ ደህና ነው ማለት አይደለም።",
 credentials:"የይለፍ ቃል፣ PIN ወይም OTP ኮድ ይጠይቃል",
-bankNumber:"የባንክ አካውንት ቁጥር ይጠይቃል",
-bankVerify:"የባንክ አካውንት ማረጋገጫ ይጠይቃል",
+bankNumber:"የባንክ ሂሳብ ቁጥር ይጠይቃል",
+bankVerify:"የባንክ ሂሳብ ማረጋገጫ ይጠይቃል",
 money:"ገንዘብ ወይም ክፍያ ይጠይቃል",
-threat:"አካውንት እንደሚዘጋ ወይም እንደሚታገድ ያስፈራራል",
+threat:"ሂሳብዎ እንደሚዘጋ ወይም እንደሚታገድ ያስፈራራል",
 prize:"ሽልማት ወይም ስጦታ እንዳሸነፉ ይናገራል",
 urgency:"አስቸኳይነት ወይም ጫና ይጠቀማል",
-short:"አጭር የድረገፅ ሊንክ ይዟል",
+short:"አጭር የድረ-ገጽ ሊንክ ይዟል",
 ip:"በቁጥር የተገለጸ IP አድራሻ ሊንክ ይዟል",
-http:"ያልተመሰጠረ HTTP ሊንክ ይጠቀማል።",
+http:"ያልተመሰጠረ HTTP ሊንክ ይጠቀማል",
 explanationTitle:"ይህ ለምን አስፈላጊ ነው፦",
 explanations:{
-credentials:"የይለፍ ቃልዎን፣ PIN ወይም OTP ኮድዎን ፈጽሞ አያጋሩ። ሌላ ሰው መለያዎን ሊጠቀም ይችላል።",
-bankNumber:"የባንክ ሂሳብ ቁጥርዎ ሚስጥራዊ መረጃ ነው። አስፈላጊ ሲሆን ብቻ ለታመነና ለተረጋገጠ ድርጅት ያጋሩ።",
-bankVerify:"የሂሳብ ማረጋገጫ ጥያቄዎችን በባንክዎ ኦፊሴላዊ የመገኛ መረጃ በመጠቀም በቀጥታ ያረጋግጡ።",
+credentials:"የይለፍ ቃልዎን፣ PIN ወይም OTP ኮድዎን ፈጽሞ አያጋሩ። ሌላ ሰው መለያዎን ለመጠቀም ሊያገኛቸው ይችላል።",
+bankNumber:"የባንክ ሂሳብ ቁጥርዎ ጥንቃቄ የሚፈልግ መረጃ ነው። አስፈላጊ ሲሆን ብቻ ለታመነና ለተረጋገጠ ድርጅት ያጋሩ።",
+bankVerify:"የሂሳብ ማረጋገጫ ጥያቄዎችን በባንክዎ ይፋዊ የመገኛ መረጃ በመጠቀም በቀጥታ ያረጋግጡ።",
 money:"አንድ ሰው ገንዘብ እንዲልኩ ሲጠይቅዎ ይጠንቀቁ። ከመክፈልዎ በፊት ጥያቄውን ያረጋግጡ።",
-threat:"አጭበርባሪዎች መረጃዎን እንዲሰጡ ለማስፈራራት ሂሳብዎ እንደሚዘጋ ሊያስፈራሩዎት ይችላሉ።",
-prize:"ያልጠበቁት የሽልማት መልዕክት ሐሰተኛ ሊሆን ይችላል። ሽልማት ለመቀበል ብለው ክፍያ ፈጽሞ አይክፈሉ።",
+threat:"አጭበርባሪዎች መረጃዎን እንዲሰጡ ለማስፈራራት ሂሳብዎ እንደሚዘጋ ሊነግሩዎት ይችላሉ።",
+prize:"ያልጠበቁት የሽልማት መልዕክት ሐሰተኛ ሊሆን ይችላል። ሽልማት ለመቀበል ብለው ክፍያ አይክፈሉ።",
 urgency:"አጭበርባሪዎች ሳያረጋግጡ እንዲወስኑ ጫና ሊፈጥሩብዎት ይችላሉ።",
 short:"አጭር ሊንኮች የሚያደርሱበትን እውነተኛ ድረ-ገጽ ይደብቃሉ። ከመክፈትዎ በፊት ያረጋግጡ።",
 ip:"በቁጥር የተጻፈ IP ሊንክ ወደማያውቁት ወይም አጠራጣሪ ድረ-ገጽ ሊወስድዎት ይችላል።",
 http:"HTTP እንደ HTTPS ግንኙነቱን አይመሰጥርም። በማያምኑት HTTP ድረ-ገጽ ላይ ሚስጥራዊ መረጃ አያስገቡ።"
 },
 samples:[
-"የባንክ አካውንትዎ ይዘጋል። እባክዎ OTP ኮድ እና የይለፍ ቃል ይላኩ።",
+"የባንክ ሂሳብዎ ይዘጋል። እባክዎ OTP ኮድ እና የይለፍ ቃል ይላኩ።",
 "እንኳን ደስ አለዎት! ሽልማት አሸንፈዋል። ለመቀበል ክፍያ ይክፈሉ።",
 "ትዕዛዝዎ ለመውሰድ ዝግጁ ነው። እናመሰግናለን።"
 ]
 },
 
 ti:{
-language:"ቋንቋ ምረፅ",
-message:"ኣጠራጣሪ መልእኽቲ ኣእቱ",
-placeholder:"SMS፣ WhatsApp፣ email ወይ ሊንክ ኣብዚ ኣእቱ...",
+language:"ቋንቋ ምረጽ",
+message:"ኣጠራጣሪ መልእኽቲ ኣብዚ ኣእቱ",
+placeholder:"SMS፣ WhatsApp፣ ኢመይል ወይ ሊንክ ኣብዚ ኣእቱ...",
 button:"መልእኽቲ መርምር",
 clear:"ኣጽርይ",
 sample:"ኣብነት ኣምጽእ",
@@ -271,26 +285,26 @@ copy:"ውጽኢት ቅዳሕ",
 copied:"ውጽኢት ተቐዲሑ።",
 empty:"በጃኻ መጀመርታ መልእኽቲ ኣእቱ።",
 high:"ልዑል ደረጃ መጠንቀቕታ",
-medium:"ማእኸላይ ደረጃ መጠንቀቕታ",
-low:"ምንም ምልክት መጠንቀቕታ ኣይተረኸበን",
-reasons:"ዝተረኸቡ ምልክታት:",
-none:"በዚ መሰረታዊ መርመራ ዝተመዝገበ ምልክት ኣይተረኸበን።",
+medium:"ማእከላይ ደረጃ መጠንቀቕታ",
+low:"ምልክት መጠንቀቕታ ኣይተረኽበን",
+reasons:"ዝተረኽቡ ምልክታት መጠንቀቕታ:",
+none:"በዚ መሰረታዊ መርመራ ዝተመዝገበ ምልክት ኣይተረኽበን።",
 advice:"ምኽሪ ድሕነት:",
 adviceText:"ፓስዎርድ፣ OTP ኮድ ወይ ናይ ባንኪ ሓበሬታ ኣይትሃብ። ኣጠራጣሪ ሊንክታት ኣይትኽፈት። ትካላት ብወግዓዊ መንገዲ ርኸቦም።",
-disclaimer:"ኣገዳሲ፦ እዚ መሳርሒ ዝተወሰኑ ምልክታት መጠንቀቕታ ይምርምር። ላኣኺ ወይ ድሕነት ወብሳይት ኣየረጋግጽን። ምንም ምልክት መጠንቀቕታ ዘይምርካብ መልእኽቲ ውሑስ እዩ ማለት ኣይኮነን።",
+disclaimer:"ኣገዳሲ፦ እዚ መሳርሒ ዝተወሰኑ ምልክታት መጠንቀቕታ ይምርምር። መንነት ላኣኺ ወይ ድሕነት ወብሳይት ኣየረጋግጽን። ምንም ምልክት መጠንቀቕታ ዘይምርካብ መልእኽቲ ውሑስ እዩ ማለት ኣይኮነን።",
 credentials:"ፓስዎርድ፣ PIN ወይ OTP ኮድ ይሓትት",
-bankNumber:"ቁፅሪ bank account ይሓትት",
-bankVerify:"bank account ከተረጋግፅ ይሓትት",
+bankNumber:"ቁጽሪ ኣካውንት ባንኪ ይሓትት",
+bankVerify:"ኣካውንት ባንኪ ከተረጋግጽ ይሓትት",
 money:"ገንዘብ ወይ ክፍሊት ይሓትት",
-threat:"ኣካውንት ክዕፆ ወይ ክእገድ እዩ ኢሉ የፈራርሕ",
-prize:"ሽልማት ወይ ህያብ ከምዝተዓወትካ ይገልፅ",
-urgency:"ህፁፅነት ወይ ጸቕጢ ይጥቀም",
-short:"ዝሓፀረ ዌብ ሊንክ ኣለዎ",
-ip:"ብቁፅሪ ዝተገልፀ IP ኣድራሻ ሊንክ ኣለዎ",
-http:"HTTP ዘይተመስጠረ ሊንክ ይጥቀም።",
+threat:"ኣካውንትካ ክዕጾ ወይ ክእገድ እዩ ኢሉ የፈራርሕ",
+prize:"ሽልማት ወይ ህያብ ከም ዝሰዓርካ ይገልጽ",
+urgency:"ህጹጽነት ወይ ጸቕጢ ይጥቀም",
+short:"ዝሓጸረ ዌብ ሊንክ ኣለዎ",
+ip:"ብቁጽሪ ዝተገልጸ IP ኣድራሻ ሊንክ ኣለዎ",
+http:"HTTP ዘይተመስጠረ ሊንክ ይጥቀም",
 explanationTitle:"እዚ ስለምንታይ ኣገዳሲ እዩ፦",
 explanations:{
-credentials:"መሕለፊ ቃልካ፣ PIN ወይ OTP ኮድካ ፈጺምካ ኣይትካፈል። ካልእ ሰብ ኣካውንትካ ክጥቀመሉ ይኽእል።",
+credentials:"ፓስዎርድካ፣ PIN ወይ OTP ኮድካ ፈጺምካ ኣይትካፈል። ካልእ ሰብ ኣካውንትካ ክጥቀመሉ ይኽእል።",
 bankNumber:"ቁጽሪ ኣካውንት ባንክካ ስሱዕ ሓበሬታ እዩ። ኣድላዪ እንተኾይኑ ጥራይ ንዝተኣማመንካሉን ዝተረጋገጸን ትካል ሃቦ።",
 bankVerify:"ሕቶ ምርግጋጽ ኣካውንት ብወግዓዊ ናይ ርክብ ሓበሬታ ባንክካ ተጠቒምካ ብቐጥታ ኣረጋግጽ።",
 money:"ሓደ ሰብ ገንዘብ ክትሰድድ እንተሓቲቱካ ተጠንቀቕ። ቅድሚ ምኽፋልካ እቲ ሕቶ ኣረጋግጽ።",
@@ -302,110 +316,112 @@ ip:"ብቁጽሪ ዝተጻሕፈ IP ሊንክ ናብ ዘይትፈልጦ ወይ �
 http:"HTTP ከም HTTPS ነቲ ርክብ ኣይመስጥሮን። ኣብ ዘይትኣምነሉ HTTP ወብሳይት ስሱዕ ሓበሬታ ኣየእቱ።"
 },
 samples:[
-"ናይ ባንኪ ኣካዉንትኩም ክዕፀው እዩ። ፓስዎርድኩምን OTP ኮድኩምን ስደዱ።",
+"ናይ ባንኪ ኣካውንትካ ክዕጾ እዩ። ፓስዎርድካን OTP ኮድካን ስደድ።",
 "እንቋዕ ሓጎሰካ! ሽልማት ስዒርካ። ንምቕባሉ ክፍሊት ክፈል።",
 "ትእዛዝካ ንምውሳድ ድሉው እዩ። የቐንየልና።"
 ]
 }
 };
 
-// Detection rules
+/* =========================
+   DETECTION RULES
+========================= */
+
 const rules = {
+
 credentials:[
-/\b(send|share|provide|reveal|tell|enter|submit|type|give)\b.{0,45}\b(password|passcode|pass word|pin code|otp|one time password)\b/i,
-/\b(password|passcode|pass word|pin code|otp|one time password)\b.{0,35}\b(send|share|provide|reveal|enter|submit|type|give)\b/i,
-/(enter|submit|type).{0,25}(your )?(password|pin|otp|code)/i,
-/(የይለፍ\s*ቃል).{0,30}(ያስገቡ|ይላኩ|ይስጡ)/,
-/ፓስ(ዋር|ወር|ዎር|ዋርድ|ዎርድ|ወርድ)(ዎን|ዶን).{0,20}(ይላኩ|ይስጡ)/,
-/(otp\s*ኮድ).{0,30}(ይላኩ|ይስጡ|ያስገቡ)/,
-/ኮድ.{0,20}(ይላኩ|ስደደለይ|ይልኣኩ|ስደዱ)/,
-/otp.{0,20}(ይላኩ|ስደደለይ|ይልኣኩ|ስደዱ)/,
-/otp\s*ኮድኩም.{0,20}(ስደዱ|ስደዱለይ)/,
-/otp\s*ኮድኪ\s*ስደድለይ/,
-/ፓስዎርድ.{0,30}(ይልኣኩ|ይስደዱለይ|ስደዱ)/,
-/ፓስዋርድ.{0,30}(ይልኣኩ|ይስደዱለይ|ስደዱ)/,
-/(ፓስዎርድኩም|ፓስዋርድኩም).{0,40}(س|ስደዱ|ይልኣኩ)/,
-/(password|passcode|otp).{0,30}(send|share|provide|enter)/i
+/\b(send|share|provide|reveal|tell|enter|submit|type|give)\b.{0,60}\b(password|passcode|pass word|pin|pin code|otp|one time password|verification code)\b/i,
+/\b(password|passcode|pass word|pin|pin code|otp|one time password|verification code)\b.{0,50}\b(send|share|provide|reveal|enter|submit|type|give)\b/i,
+/\b(enter|submit|type)\b.{0,25}\b(your )?(password|pin|otp|code)\b/i,
+/(password|passcode|otp|pin).{0,40}(send|share|provide|enter|submit)/i,
+
+/የይለፍ\s*ቃል.{0,40}(ያስገቡ|ይላኩ|ይስጡ|ያጋሩ)/,
+/(የይለፍ\s*ቃል|ፒን|PIN|OTP).{0,40}(ይላኩ|ይስጡ|ያስገቡ|ያጋሩ)/i,
+/(ፓስዎርድ|ፓስዋርድ|ፓስወርድ).{0,40}(ይላኩ|ይስጡ|ያስገቡ|ያጋሩ)/,
+/(OTP|otp)\s*ኮድ.{0,35}(ይላኩ|ይስጡ|ያስገቡ|ያጋሩ)/i,
+/ኮድ.{0,25}(ይላኩ|ይስጡ|ያስገቡ)/,
+
+/(ፓስዎርድ|ፓስዋርድ|ፓስወርድ).{0,40}(ስደዱ|ይልኣኩ|ስደድ|ሃብ|ኣእቱ)/,
+/(OTP|otp)\s*ኮድ.{0,35}(ስደዱ|ይልኣኩ|ስደድ|ሃብ|ኣእቱ)/i,
+/(ፒን|PIN).{0,30}(ስደዱ|ይልኣኩ|ሃብ)/i,
+/(መሕለፊ\s*ቃል|ፓስዎርድ|ፓስዋርድ).{0,35}(ስደዱ|ሃብ|ይልኣኩ)/
 ],
 
 bankNumber:{
 en:[
 /\b(?:bank\s+)?account\s+number\b/i,
-/\b(?:send|share|provide|enter|submit|give)\b.{0,70}\b(?:bank\s+)?account\b.{0,40}\bnumber\b/i,
+/\b(send|share|provide|enter|submit|give)\b.{0,70}\b(bank\s+)?account\b.{0,40}\bnumber\b/i,
 /\baccount\s+number\b.{0,50}\b\d{6,20}\b/i
 ],
 am:[
 /(?:የ\s*ባንክ\s*)?(?:አካውንት|ሂሳብ)\s*ቁጥር/,
-/(?:አካውንት|ሂሳብ).{0,25}ቁጥር/,
+/(?:አካውንት|ሂሳብ).{0,30}ቁጥር/,
+/(?:የባንክ|ባንክ).{0,30}(ሂሳብ|አካውንት).{0,20}ቁጥር/,
 /(?:bank\s+)?account\s+number\b/i
 ],
 ti:[
-/(?:ቁፅሪ|ቁጽሪ)\s*(?:ኣካዉንት|ኣካውንት)/,
-/(?:ኣካዉንት|ኣካውንት)\s*ቁፅሪ/,
-/(?:bank\s+)?account\s+number\b/i,
-/ቁፅሪ\s*bank\s+account/i
+/(?:ቁጽሪ|ቁፅሪ)\s*(?:ኣካውንት|ኣካዉንት)/,
+/(?:ኣካውንት|ኣካዉንት)\s*(?:ቁጽሪ|ቁፅሪ)/,
+/(?:ባንኪ|ባንክ).{0,20}(?:ኣካውንት|ኣካዉንት).{0,25}(?:ቁጽሪ|ቁፅሪ)/,
+/(?:bank\s+)?account\s+number\b/i
 ]
 },
 
 bankVerify:[
-/\b(verify|confirm|validate)\b.{0,25}\b(your )?bank\s+account\b/i,
-/\b(your )?bank\s+account\b.{0,30}\b(verify|confirm|validate)\b/i,
-/bank\s+account.{0,30}needs?\s+verification/i,
-/ናይ\s*bank\s*account.{0,50}verify.{0,20}(ግበሩ|ግበር|ኣረጋግጹ)/,
-/bank\s*account.{0,35}verify.{0,25}(send|share|provide|now)/i,
-/የ\s*bank\s*account.{0,35}verify/,
-/የባንክ\s*አካውንት.{0,30}(ያረጋግጡ|ያስረጋግጡ)/,
-/አካውንት.{0,25}(ያረጋግጡ|ያስረጋግጡ)/,
-/ናይ\s*ባንኪ\s*ኣካዉንቶም.{0,40}verify/,
-/የባንክ\s*ሂሳብ.{0,35}(ያረጋግጡ|ያስረጋግጡ)/,
-/ናይ\s*ባንኪ\s*(?:ኣካዉንት|ኣካውንት)(?:ኩም|ኦም)?.{0,50}(?:ኣረጋግጹ|ኣረጋግፁ|ኣረጋግጽ)/,
-/ናይ\s*ባንኪ\s*ኣካዉንት(?:ኩም|ኦም)?.{0,40}(ኣረጋግጹ|ኣረጋግፁ)/,
-/የባንክ\s*አካውንት.{0,40}ለማረጋገጥ/,
-/ኣካውንትኩም.{0,30}ንምርግጋፅ/
+/\b(verify|confirm|validate)\b.{0,35}\b(your )?bank\s+account\b/i,
+/\b(your )?bank\s+account\b.{0,35}\b(verify|confirm|validate)\b/i,
+/bank\s+account.{0,35}needs?\s+verification/i,
+/verify.{0,30}(account|banking).{0,30}(now|immediately)/i,
+
+/የባንክ\s*(አካውንት|ሂሳብ).{0,40}(ያረጋግጡ|ያስረጋግጡ|ያረጋግጡልን)/,
+/(አካውንት|ሂሳብ).{0,35}(ማረጋገጥ|ያረጋግጡ|ያስረጋግጡ)/,
+/የባንክ.{0,35}(ማረጋገጫ|ማረጋገጥ)/,
+/bank\s*account.{0,35}verify/i,
+
+/ናይ\s*ባንኪ.{0,35}(ኣካውንት|ኣካዉንት).{0,45}(ኣረጋግጽ|ኣረጋግጹ|ኣረጋግፅ|ኣረጋግፁ)/,
+/(ኣካውንት|ኣካዉንት).{0,40}(ንምርግጋጽ|ንምርግጋፅ|ኣረጋግጽ|ኣረጋግጹ)/,
+/ናይ\s*ባንኪ.{0,40}(ምርግጋጽ|ምርግጋፅ)/,
+/bank\s*account.{0,35}verify/i
 ],
 
 money:[
-/send.{0,20}(money|cash|payment|fee)\b/i,
-/pay.{0,20}(money|fee|now)/i,
-/transfer.{0,20}(money|cash).{0,20}(to me|to us|to this account)/i,
-/money.{0,20}(send|transfer)/i,
-/(send|pay|transfer).{0,25}(\$|usd)\s*\d+/i,
-/(send|pay)\b.{0,25}\d+(?:\.\d{1,2})?\s*birr\b/i,
-/(pay|send|submit).{0,35}(processing|registration|activation|delivery|release|customs|handling)\s+fee/i,
-/fee.{0,20}(payment|pay|send)/i,
-/(ብር|ገንዘብ).{0,25}(ይላኩ|ይስጡ|ይክፈሉ)/,
-/(ይላኩ|ይስጡ|ይክፈሉ).{0,25}(ብር|ገንዘብ)/,
-/ሽልማት.{0,60}(ብር|ገንዘብ).{0,20}ይላኩ/,
-/ገንዘብ\s*ስደደለይ/,
-/በይዝኦም.{0,35}(ገንዘብ|ብር).{0,20}ይልኣኩ/,
-/(ገንዘብ|ብር).{0,25}(ስደደለይ|ይልኣኩ|ስደዱ)/,
-/\d+\s*ብር.{0,25}ክፈሉ/,
-/(ክፍሊት|ገንዘብ).{0,35}(ስደዱ|ክፈሉ|ይልኣኩ)/
+/\b(send|transfer|pay)\b.{0,35}\b(money|cash|payment|fee)\b/i,
+/\b(pay|send|transfer)\b.{0,30}\b(now|immediately|today)\b/i,
+/\b(transfer|send)\b.{0,30}\b(money|cash)\b.{0,30}\b(to me|to us|to this account)\b/i,
+/\b(money|cash)\b.{0,25}\b(send|transfer|pay)\b/i,
+/\b(send|pay|transfer)\b.{0,30}(\$|usd)\s*\d+/i,
+/\b(send|pay)\b.{0,30}\d+(?:\.\d{1,2})?\s*birr\b/i,
+/\b(pay|send|submit)\b.{0,35}(processing|registration|activation|delivery|release|customs|handling)\s+fee\b/i,
+/\bfee\b.{0,25}(payment|pay|send)\b/i,
+
+/(ብር|ገንዘብ).{0,35}(ይላኩ|ይስጡ|ይክፈሉ|ይክፈሉልን)/,
+/(ይላኩ|ይስጡ|ይክፈሉ).{0,35}(ብር|ገንዘብ)/,
+/(ክፍያ|ክፍያው).{0,35}(ይክፈሉ|ይፈጽሙ)/,
+/(ሽልማት|ስጦታ).{0,50}(ክፍያ|ብር|ገንዘብ)/,
+
+/(ገንዘብ|ብር).{0,35}(ስደድ|ስደዱ|ይልኣኩ|ክፈል|ክፈሉ)/,
+/(ስደድ|ስደዱ|ይልኣኩ|ክፈል|ክፈሉ).{0,35}(ገንዘብ|ብር)/,
+/(ክፍሊት|ክፍሊትካ).{0,35}(ክፈል|ክፈሉ|ስደድ|ስደዱ)/,
+/(ሽልማት|ህያብ).{0,50}(ክፍሊት|ብር|ገንዘብ)/,
+/\d+\s*ብር.{0,30}(ክፈል|ክፈሉ)/
 ],
 
 threat:[
-/(account|bank account|profile).{0,70}(will be closed|will close|suspended|blocked|deactivated|disabled|compromised)/i,
-/(account|bank account|profile)\s+(is|has been)\s+locked/i,
-/avoid.{0,20}(suspension|closure|blocking)/i,
-/(account|bank account|profile).{0,70}(permanent closure|permanently closed)/i,
-/(your account|bank account).{0,50}(at risk|in danger)/i,
-/(verify|verification).{0,60}(closed|close|suspended|blocked)/i,
-/(compromised|permanent closure).{0,40}(account|bank account|profile)/i,
-/ክዕፆ\s*እዩ/,
-/ክዕፃ\s*እዩ/,
-/ኣካውንቶም.{0,35}ክዕጾ\s*እዩ/,
-/ክዕፆ|ይዘጋል|ይታገዳል/,
-/የባንክ\s*አካውንት.{0,60}ይዘጋል/,
-/የ\s*bank\s*account.{0,80}ይዘጋል/,
-/accountዎ.{0,60}ይዘጋል/,
-/bank\s*account.{0,80}(ክዕፆ|ክዕፃ)/,
-/አካውንት.{0,60}(እንዳይዘጋ|ይዘጋል|ይዘጋ)/,
-/የባንክ\s*አካውንት.{0,60}(እንዳይዘጋ|ይዘጋል)/,
-/አካውንትዎ.{0,60}(እንዳይዘጋ|ይዘጋል)/,
-/ናይ\s*ባንኪ\s*(?:ኣካዉንት|ኣካውንት)(?:ኩም|ኦም)?.{0,60}(?:ክዕፀው|ክዕፆ|ክዕጾ|ክእገድ)/,
-/ኣካዉንት.{0,40}ክዕፀው/,
-/ኣካዉንት.{0,60}(ክዕፀው|ክዕፆ|ክእገድ)/,
-/ኣካዉንትኩም.{0,50}(ክዕፀው|ክዕጾ)/
+/\b(account|bank account|profile)\b.{0,70}\b(will be closed|will close|suspended|blocked|deactivated|disabled|locked)\b/i,
+/\b(account|bank account|profile)\b.{0,40}\b(is|has been)\s+(locked|suspended|blocked)\b/i,
+/\b(avoid|prevent)\b.{0,25}\b(suspension|closure|blocking)\b/i,
+/\b(account|bank account|profile)\b.{0,70}\b(permanent closure|permanently closed|at risk|in danger)\b/i,
+/\b(verify|verification)\b.{0,60}\b(closed|close|suspended|blocked)\b/i,
+
+/የባንክ\s*(አካውንት|ሂሳብ).{0,60}(ይዘጋል|ይታገዳል|ይዘጋ|ይታገድ)/,
+/(አካውንት|ሂሳብ).{0,60}(ይዘጋል|ይታገዳል|እንደሚዘጋ|እንደሚታገድ)/,
+/(አካውንት|ሂሳብ).{0,40}(እንዳይዘጋ|እንዳይታገድ)/,
+/(account|bank\s*account).{0,70}(ይዘጋል|ይታገዳል)/i,
+
+/ናይ\s*ባንኪ.{0,35}(ኣካውንት|ኣካዉንት).{0,60}(ክዕጾ|ክዕፆ|ክዕጸው|ክእገድ)/,
+/(ኣካውንት|ኣካዉንት).{0,60}(ክዕጾ|ክዕፆ|ክዕጸው|ክእገድ|ይዕጾ|ይእገድ)/,
+/(ኣካውንት|ኣካዉንት).{0,50}(ክዕጸው|ክዕፀው)/,
+/(ኣካውንት|ኣካዉንት).{0,50}(ኣብ ሓደጋ|ኣብ ሓደጋ ኣሎ)/
 ],
 
 prize:{
@@ -416,24 +432,47 @@ en:[
 ],
 am:[
 /(አሸንፈዋል|አሸነፉ|ሽልማት|ዕጣ ደርሶዎታል|አሸናፊ)/,
-/(ሽልማት|ዕጣ).{0,30}(አሸንፈዋል|አሸነፉ)/
+/(ሽልማት|ዕጣ).{0,40}(አሸንፈዋል|አሸነፉ|ደርሶዎታል)/,
+/(እንኳን ደስ አለዎት).{0,50}(ሽልማት|አሸነፉ)/
 ],
 ti:[
-/(ሽልማት|ስዒርኩም|ተዓዊትኩም|ተዓዊትካ)/,
-/(ሽልማት|ዕጣ).{0,30}(ስዒርኩም|ተዓዊትኩም)/
+/(ሽልማት|ህያብ).{0,40}(ስዒርካ|ስዒርኩም|ተዓዊትካ|ተዓዊትኩም)/,
+/(ስዒርካ|ስዒርኩም|ተዓዊትካ|ተዓዊትኩም).{0,40}(ሽልማት|ህያብ)/,
+/(እንቋዕ ሓጎሰካ|እንቋዕ ሓጎሰኩም).{0,50}(ሽልማት|ህያብ)/
 ]
 },
 
 urgency:[
-/urgent|immediately|right now|today only|act now|last chance|expire|send now|respond now|do it now|act immediately|final notice|deadline/i,
-/አሁን|አሁኑኑ|በአስቸኳይ|ወዲያውኑ|ሕጂ/,
-/ብህፁፅ|ህፁፅ/,
-/ብቕልጡፍ/,
-/ተዘይ.{0,20}ክዕፆ/
+/\b(urgent|urgently|immediately|right now|today only|act now|last chance|expire|send now|respond now|do it now|act immediately|final notice|deadline)\b/i,
+/\b(within \d+ (minutes|hours|days))\b/i,
+
+/(አሁን|አሁኑኑ|በአስቸኳይ|ወዲያውኑ|ዛሬ ብቻ)/,
+/(አሁን|ወዲያውኑ).{0,30}(ይላኩ|ይክፈሉ|ያረጋግጡ)/,
+
+/(ብህጹጽ|ብህፁፅ|ህጹጽ|ህፁፅ|ብቕልጡፍ)/,
+/(ሕጂ|ሎሚ ጥራይ).{0,35}(ስደድ|ስደዱ|ክፈል|ክፈሉ|ኣረጋግጽ|ኣረጋግጹ)/,
+/(ቅድሚ|እንተዘይ).{0,35}(ክዕጾ|ክዕፆ|ክእገድ)/
 ]
 };
 
-// Supports ordinary arrays and language-specific rules.
+/* =========================
+   TEXT NORMALIZATION
+========================= */
+
+function normalizeMessage(text){
+  return text
+    .normalize("NFC")
+    .toLowerCase()
+    // Common Tigrinya spelling variations
+    .replace(/ፅ/g,"ጽ")
+    .replace(/ፀ/g,"ጸ")
+    .replace(/ዉ/g,"ው")
+    .replace(/ኣካዉንት/g,"ኣካውንት")
+    .replace(/ቁፅሪ/g,"ቁጽሪ")
+    .replace(/ህፁፅ/g,"ህጹጽ");
+}
+
+/* Supports ordinary arrays and language-specific rules. */
 function has(text,patterns,lang){
   if(!Array.isArray(patterns)){
     patterns=patterns[lang]||[];
@@ -441,15 +480,69 @@ function has(text,patterns,lang){
   return patterns.some(pattern=>pattern.test(text));
 }
 
+/* =========================
+   LINK DETECTION
+========================= */
+
 function getUrls(text){
   return text.match(/https?:\/\/[^\s<>"']+/gi)||[];
 }
 
+function getHostname(url){
+  try{
+    return new URL(url).hostname.toLowerCase();
+  }catch(error){
+    return "";
+  }
+}
+
+function isShortenedUrl(url){
+  const host=getHostname(url);
+  const shortDomains=[
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "goo.gl",
+    "ow.ly",
+    "is.gd",
+    "cutt.ly",
+    "rb.gy"
+  ];
+
+  return shortDomains.some(domain=>
+    host===domain || host.endsWith("."+domain)
+  );
+}
+
+function isIpAddressUrl(url){
+  const host=getHostname(url);
+
+  if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(host)){
+    return false;
+  }
+
+  const parts=host.split(".");
+  return parts.every(part=>{
+    const number=Number(part);
+    return number>=0 && number<=255;
+  });
+}
+
+/* =========================
+   MAIN DETECTION
+========================= */
+
 function detect(text,lang){
   const findings=[];
+
   const keys=[
-    "credentials","bankNumber","bankVerify","money",
-    "threat","prize","urgency"
+    "credentials",
+    "bankNumber",
+    "bankVerify",
+    "money",
+    "threat",
+    "prize",
+    "urgency"
   ];
 
   keys.forEach(key=>{
@@ -460,11 +553,11 @@ function detect(text,lang){
 
   const urls=getUrls(text);
 
-  if(urls.some(url=>/(bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|is\.gd|cutt\.ly|rb\.gy)\//i.test(url))){
+  if(urls.some(isShortenedUrl)){
     findings.push("short");
   }
 
-  if(urls.some(url=>/^https?:\/\/\d{1,3}(\.\d{1,3}){3}(?::\d+)?(?:\/|$)/i.test(url))){
+  if(urls.some(isIpAddressUrl)){
     findings.push("ip");
   }
 
@@ -474,6 +567,10 @@ function detect(text,lang){
 
   return findings;
 }
+
+/* =========================
+   INTERFACE FUNCTIONS
+========================= */
 
 function changeLanguage(){
   const lang=document.getElementById("language").value;
@@ -504,6 +601,10 @@ function showMessage(message){
   result.textContent=message;
 }
 
+/* =========================
+   CHECK MESSAGE
+========================= */
+
 function checkMessage(){
   const lang=document.getElementById("language").value;
   const t=translations[lang];
@@ -516,7 +617,7 @@ function checkMessage(){
   }
 
   try{
-    const text=original.normalize("NFC").toLowerCase();
+    const text=normalizeMessage(original);
     const findings=detect(text,lang);
 
     let level,levelClass;
@@ -595,6 +696,10 @@ function checkMessage(){
   }
 }
 
+/* =========================
+   COPY RESULTS
+========================= */
+
 function getResultText(){
   const result=document.getElementById("result");
   return result.innerText||result.textContent||"";
@@ -617,22 +722,33 @@ async function copyResults(){
       field.style.opacity="0";
       document.body.appendChild(field);
       field.select();
+
       const success=document.execCommand("copy");
       field.remove();
+
       if(!success) throw new Error("Copy failed");
     }
 
     const button=document.querySelector("#result button");
+
     if(button){
       button.textContent=t.copied;
+
       setTimeout(()=>{
-        if(button.isConnected) button.textContent=t.copy;
+        if(button.isConnected){
+          button.textContent=t.copy;
+        }
       },2000);
     }
+
   }catch(error){
     alert("Copy was not available. Please select and copy the result manually.");
   }
 }
+
+/* =========================
+   CLEAR AND SAMPLE
+========================= */
 
 function clearMessage(){
   document.getElementById("message").value="";
@@ -653,6 +769,10 @@ function loadSample(){
   hideResult();
 }
 
+/* =========================
+   EVENT LISTENERS
+========================= */
+
 document.getElementById("language").addEventListener("change",changeLanguage);
 document.getElementById("checkButton").addEventListener("click",checkMessage);
 document.getElementById("clearButton").addEventListener("click",clearMessage);
@@ -665,7 +785,7 @@ document.getElementById("message").addEventListener("input",function(){
 });
 
 changeLanguage();
+
 </script>
-  <a href="https://sellmicrosaas.com/listing/phishguard-web-app/">PhishGuard on Sell Micro SaaS</a>
 </body>
 </html>
